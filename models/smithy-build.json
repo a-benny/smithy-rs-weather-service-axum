@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "sources": ["models"],
+  "projections": {
+    "rust-client": {
+      "plugins": {
+        "rust-client-codegen": {
+          "runtimeConfig": {
+            "relativePath": "../../../../../dependencies/smithy-rs/rust-runtime"
+          },
+          "codegen": {
+            "enableNewSmithyRuntime": "orchestrator"
+          },
+          "service": "example.weather#Weather",
+          "module": "weather-client",
+          "moduleVersion": "0.1.0",
+          "moduleDescription": "Weather service Rust client example",
+          "moduleAuthors": ["example@example.com"]
+        }
+      }
+    },
+    "rust-server": {
+      "plugins": {
+        "rust-server-codegen": {
+          "runtimeConfig": {
+            "relativePath": "../../../../../dependencies/smithy-rs/rust-runtime"
+          },
+          "codegen": {
+            "http-1x": true,
+            "publicConstrainedTypes": false
+          },
+          "service": "example.weather#Weather",
+          "module": "weather-server",
+          "moduleVersion": "0.1.0",
+          "moduleDescription": "Weather service Rust server example",
+          "moduleAuthors": ["example@example.com"]
+        }
+      }
+    }
+  },
+  "maven": {
+    "dependencies": [
+      "software.amazon.smithy:smithy-aws-traits:1.58.0",
+      "software.amazon.smithy.rust:codegen-client:0.1.20",
+      "software.amazon.smithy.rust:codegen-server:0.1.20",
+      "org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.1.0"
+    ],
+    "repositories": [
+      {
+        "url": "https://repo.maven.apache.org/maven2"
+      },
+      {
+        "url": "file://${user.home}/.m2/repository"
+      }
+    ]
+  }
+}

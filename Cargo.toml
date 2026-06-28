@@ -1,0 +1,25 @@
+[package]
+name = "smithy-weather-example-rs"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "weather-server"
+path = "src/bin/server.rs"
+
+[[bin]]
+name = "weather-client"
+path = "src/bin/client.rs"
+
+[dependencies]
+weather-client = { path = "models/build/smithy/rust-client/rust-client-codegen" }
+weather-server = { path = "models/build/smithy/rust-server/rust-server-codegen" }
+
+anyhow = "1"
+aws-smithy-types = { path = "dependencies/smithy-rs/rust-runtime/aws-smithy-types", features = ["http-body-1-x"] }
+axum = "0.8"
+bytes = "1"
+http-body-util = "0.1"
+tokio = { version = "1", features = ["full"] }
+tower = { version = "0.5", features = ["util"] }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
